@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+barangay.db
+blotter_model.joblib
+.env

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<div class="panel"><h1>Register Resident</h1><form method="post" class="form-grid">
+<div><label>First Name *</label><input name="first_name" required></div><div><label>Last Name *</label><input name="last_name" required></div>
+<div><label>Birth Date</label><input type="date" name="birth_date"></div><div><label>Sex</label><select name="sex"><option value="">Select</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select></div>
+<div><label>Civil Status</label><select name="civil_status"><option value="">Select</option><option>Single</option><option>Married</option><option>Widowed</option><option>Separated</option></select></div><div><label>Contact Number</label><input name="contact_no"></div>
+<div class="wide"><label>Complete Address *</label><input name="address" required></div><div class="wide"><label>Occupation</label><input name="occupation"></div>
+<div class="wide actions"><button class="btn">Save Resident</button><a class="btn secondary" href="{{ url_for('residents') }}">Cancel</a></div></form></div>{% endblock %}

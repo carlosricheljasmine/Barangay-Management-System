@@ -1,55 +1,43 @@
-# BarangayConnect — Barangay Management System
+# e-Barangay Web-Based Resident Information, Certificate Issuance and Blotter Management System
 
-Academic prototype built with PHP, MySQL, HTML, CSS, and JavaScript-compatible browser features.
-
-## Included modules
-- Login/logout with PHP sessions and password hashing
-- Dashboard summary cards
-- Resident information management (CRUD + search)
-- Barangay officials management (CRUD + search)
-- Blotter/incident record management (CRUD + search)
-- Certificate request management (CRUD + search)
-- Community announcements management (CRUD + search)
+A Flask + SQLite starter web application for a barangay office. It supports resident records, certificate requests and issuance tracking, blotter recording, and role-based staff accounts. A small text-classification model suggests a blotter category; staff must verify it.
 
 ## Requirements
-- XAMPP (Apache + MySQL)
-- PHP 8.0+ recommended
-- MySQL 5.7+/MariaDB with generated-column support
-- Web browser
+- Python 3.10+
+- pip
 
-## Installation in XAMPP
-1. Extract the `Barangay_Management_System` folder into `C:\xampp\htdocs\`.
-2. Start **Apache** and **MySQL** from the XAMPP Control Panel.
-3. Open `http://localhost/phpmyadmin`.
-4. Select **Import**, choose `database.sql`, and run it. It creates `barangay_management`.
-5. If your MySQL root account has a password, update `config/database.php`.
-6. Visit `http://localhost/Barangay_Management_System/login.php`.
-7. Demo login: `admin` / `password`.
+## Setup
+```bash
+python -m venv venv
+# Windows:
+venv\Scripts\activate
+# macOS/Linux:
+source venv/bin/activate
 
-## Important
-- This is a classroom demonstration project, not a production government system.
-- Change the default administrator password before any real use.
-- Add role-based permissions, audit logs, encrypted backups, stronger validation, privacy notices, and deployment security before production.
-- Blotter and resident records are sensitive. Use fictional sample data for class demos.
-- For improved security, the delete action should be changed to a POST form in a production release.
+pip install -r requirements.txt
+python train_model.py
+python app.py
+```
+Open `http://127.0.0.1:5000`.
 
-## Suggested test cases
-1. Valid login opens dashboard; invalid login is rejected.
-2. Add a resident and verify it appears in the residents list and dashboard count.
-3. Search residents by first name.
-4. Edit a resident and verify updated values.
-5. Add an official, blotter record, certificate request, and announcement.
-6. Delete a sample record and verify it disappears.
-7. Log out and verify protected pages redirect to login.
+The database `barangay.db` is created automatically on first run.
 
-## Folder map
-- `index.php` — dashboard
-- `login.php`, `logout.php` — authentication
-- `residents.php`, `officials.php`, `blotter.php`, `certificates.php`, `announcements.php` — management modules
-- `config/database.php` — PDO database connection
-- `includes/` — shared authentication and page layout
-- `database.sql` — schema and demo data
-- `Documentation.docx` — project documentation
-- `Project_Proposal.docx` — proposal
-- `Presentation.pptx` — defense slides
-- `Demo_Video_Guide.docx` — recording plan and narration
+## Demo accounts
+- Administrator: `admin` / `admin123`
+- Staff: `staff` / `staff123`
+
+Change the demo passwords and set a strong `SECRET_KEY` before any real deployment. Demo credentials are for local classroom testing only.
+
+## Main modules
+1. Dashboard with resident, certificate and blotter counts.
+2. Resident information: add, search and list resident profiles.
+3. Certificate issuance: submit requests, update status, and print issued certificates.
+4. Blotter management: record incident details, suggest a category, and update case status.
+5. User management: administrator can create staff or administrator accounts.
+
+## Notes and limitations
+- This is an academic prototype, not a production-ready government records system.
+- Use synthetic/sample data for classroom demonstrations. Do not enter actual resident personal information without authorization and appropriate safeguards.
+- The classifier is trained on a tiny synthetic dataset and is not a legal decision tool. Its category is only a suggestion for staff review.
+- Add HTTPS, CSRF protection, password reset, audit logs, database backups, data retention controls, input validation, and access policies before deployment.
+- The print page is a basic sample layout; confirm certificate wording and approval workflow with the barangay before official use.
